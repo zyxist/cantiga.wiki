@@ -36,6 +36,7 @@ Smaller features and improvements:
 Code improvements:
 * [DONE] migration to PHP7/Symfony 3
 * new build system for JS/CSS,
+* integration with Travis CI,
 * clean-up of various hacks related to controllers,
 * if possible, remove the workaround for changing the controller method visibility from *public* to *protected* in Symfony 3.0,
 * update or remove the code generators.
