@@ -2,7 +2,7 @@ Here you can find some additional information about the project, related to the 
 
 # Project mission
 
-> We wish to create a high-quality software that enables the organizations collaborate and communicate seamlessly on their projects, and scale them as they grow, by implementing the best engineering and collaboration practices.
+> We wish to create a high-quality software that enables the organizations collaborate and communicate seamlessly on their distributed projects, and scale them as they grow, by implementing the best engineering and collaboration practices.
 
 # Project values
 
