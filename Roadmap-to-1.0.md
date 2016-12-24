@@ -2,7 +2,7 @@ This is the summary of changes necessary to execute in order to release Cantiga 
 
 Must-have features:
 
-* discussion module:
+* [DONE] discussion module:
   - discussion channels,
   - posting messages,
   - separate discussions for area/group.
@@ -10,15 +10,15 @@ Must-have features:
 Smaller features and improvements:
 
 * importing areas from previous project,
-* new user contact data management,
+* [DONE] new user contact data management,
 * working with archived projects.
 
 Code improvements:
 * [DONE] migration to PHP7/Symfony 3
-* integration with Travis CI,
-* clean-up of various hacks related to controllers,
+* [DONE] integration with Travis CI,
+* [DONE] clean-up of various hacks related to controllers,
 * if possible, remove the workaround for changing the controller method visibility from *public* to *protected* in Symfony 3.0,
-* update or remove the code generators.
+* [DONE] update or remove the code generators.
 
 Moved for future releases
 =========================
