@@ -51,6 +51,54 @@ The basic information about place hierarchy can be found in `cantiga_places` tab
 
 The data model related to places and membership can be found in `Cantiga\Components\Hierarchical` namespace.
 
+Accessing membership information
+--------------------------------
+
+There are two ways of accessing the membership information of the current user for the currently selected place:
+
+First way: through argument resolvers
+
+    public function someAction(Membership $membership)
+    {
+       // action code
+    }
+
+Second way: through `MembershipStorageInterface` and `cantiga.user.membership.storage` service:
+
+    public function __construct(MembershipStorageInterface $membershipStorage)
+    {
+        if ($membershipStorage->hasMembership()) {
+            $membership = $membershipStorage->getMembership();
+        }
+    }
+
+Using the `Membership` instance, you can access the entity of the current place, the membership details (including the role), and the list of other places the user is member of.
+
+All the controllers that work in the context of some place, provide also `$this->getActiveProject()` method as a shortcut to the current project entity.
+
+Workspace controllers
+---------------------
+
+Each type of workspace has a different base controller:
+
+ * `ProjectPageController` - controller available only in the project workspace,
+ * `GroupPageController` - controller available only in the group workspace,
+ * `AreaPageController` - controller available only in the area workspace,
+ * `WorkspaceController` - controller available for projects, areas and groups.
+
+Initially, Cantiga did not offer the last type of controller. Hence, in some parts of the code you can still find the same controller implemented two or three times, separately for each place type. Such controllers are now being progressively rewritten to `WorkspaceController` which should be used for most of the new development. Place-specific controllers shall be used only if the given functionality is restricted only to the certain type of place.
+
+Routing
+-------
+
+In the URL-s, the place is identified by a unique slug (a sequence of 12 random alphanumeric characters). All the place-specific routes shall follow the pattern:
+
+    /s/{slug}/[custom part]
+
+The controllers offer `$this->getSlug()` method that returns the slug of the current place for faster access. In Twig templates, it is possible to use a special function `spath()` that automatically adds the current slug to the list of the route parameters.
+
+Note: some of the older controllers still use place-specific routes: `/project/{slug}/...`, `/group/{slug}/...`. These routes are progressively replaced with the new convention and shall not be used in the new development.
+
 Checking permissions
 --------------------
 
