@@ -2,7 +2,7 @@ Here you can find some additional information about the project, related to the 
 
 # Project mission
 
-> Our mission is to help non-profit organizations reach their goals. We do this by providing a high-quality, open-source platform that enables the organizations manage, collaborate and communicate seamlessly on their distributed projects. We want our platform to scale as the projects grow, by implementing the best engineering and collaboration practices.
+> Our mission is to help non-profit organizations run their projects. We do this by providing a high-quality, open-source platform that enables the organizations manage, collaborate and communicate seamlessly on their projects. We want our platform to scale as the projects grow, by implementing the best engineering and collaboration practices.
 
 # Project values
 
