@@ -13,14 +13,14 @@ The following classes were moved from `Cantiga\Metamodel` to `Cantiga\Components
 
 The way of constructing JOIN clauses now consistently uses `Join` instances. Replace the following `QueryBuilder` code:
 
-   ->join('table_name_1', 'table_alias_1', QueryClause::clause('foo'))
-   ->leftJoin('table_name_2', 'table_alias_2', QueryClause::clause('foo'))
-   ->rightJoin('table_name_3', 'table_alias_3', QueryClause::clause('foo'))
+    ->join('table_name_1', 'table_alias_1', QueryClause::clause('foo'))
+    ->leftJoin('table_name_2', 'table_alias_2', QueryClause::clause('foo'))
+    ->rightJoin('table_name_3', 'table_alias_3', QueryClause::clause('foo'))
 
 with:
 
-   ->join(Join::inner('table_name_1', 'table_alias_1', QueryClause::clause('foo')))
-   ->join(Join::left('table_name_2', 'table_alias_2', QueryClause::clause('foo')))
-   ->join(Join::right('table_name_3', 'table_alias_3', QueryClause::clause('foo')))
+    ->join(Join::inner('table_name_1', 'table_alias_1', QueryClause::clause('foo')))
+    ->join(Join::left('table_name_2', 'table_alias_2', QueryClause::clause('foo')))
+    ->join(Join::right('table_name_3', 'table_alias_3', QueryClause::clause('foo')))
 
 All the methods now use strict typing, but this should not cause any problems.
