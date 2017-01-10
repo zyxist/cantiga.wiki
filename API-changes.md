@@ -1,1 +1,0 @@
-Summary of API changes between major releases of Cantiga Project.
