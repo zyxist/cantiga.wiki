@@ -24,3 +24,28 @@ with:
     ->join(Join::right('table_name_3', 'table_alias_3', QueryClause::clause('foo')))
 
 All the methods now use strict typing, but this should not cause any problems.
+
+Application texts
+=================
+
+Application text management has been moved to a separate bundle. Displaying the texts in the other parts of Cantiga is no longer done through the `AppText` entity and `AppTextRepository`. Instead, two new interfaces were provided:
+
+ * `Cantiga\Components\Application\AppTextHolderInterface`
+ * `Cantiga\Components\Application\AppTextInterface`
+
+The new service for accessing the application texts is: `cantiga.apptext.holder`.
+
+To upgrade, find the calls like this in your source code:
+
+    $this->getTextRepository()->getText('foo', $request, $this->getActiveProject());
+
+And replace them to:
+
+    $this->getTextHolder()->findText('foo', $this->getActiveProject());
+
+Note that `findText()` does not take the request instance, and it always returns a text. There is no equivalent of old `AppTextRepository::getTextOrFalse()` method. Use the `$text->isPresent()` to check whether an application text has actually been found.
+
+Locale provider
+===============
+
+The class `Cantiga\Metamodel\LocaleProvider` was rarely used outside services. The original class has been removed, and the new implementation is hidden behind the following interface: `\Cantiga\Components\Application\LocaleProviderInterface`. The service name `cantiga.locale` remains unchanged and points to the new implementation.
